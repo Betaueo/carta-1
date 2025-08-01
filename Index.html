@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ti ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: 'Quicksand', sans-serif;
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      position: relative;
+      transition: background 1s ease, color 1s ease;
+    }
+
+    /* Temas día/noche */
+    body.noche {
+      background: linear-gradient(to top, #0d1e2f, #1b2735);
+      color: #fff;
+    }
+    body.noche .fondo {
+      background-image: url('https://i.gifer.com/origin/0e/0ebbd6f8aa0709c2e0e64de2ac8d82a9_w200.gif');
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    body.dia {
+      background: linear-gradient(to top, #a8dadc, #f1faee);
+      color: #333;
+    }
+    body.dia .fondo {
+      background-image: url('https://i.gifer.com/ZZ5H.gif');
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .fondo {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background-repeat: repeat;
+      background-size: cover;
+      z-index: 0;
+      transition: background-image 1s ease, opacity 1s ease;
+    }
+
+    .contenido {
+      position: relative;
+      z-index: 2;
+      padding: 60px 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.3rem;
+      max-width: 650px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+      min-height: 3.5em;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.2rem;
+      background-color: #ff89c0;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .mensaje-oculto {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.25rem;
+      animation: aparecer 1.5s ease forwards;
+      line-height: 1.4;
+    }
+    @keyframes aparecer {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .snoopy {
+      margin-top: 40px;
+      width: 140px;
+      animation: flotar 3s ease-in-out infinite;
+      cursor: pointer;
+      filter: drop-shadow(0 0 4px rgba(255, 105, 180, 0.7));
+      transition: filter 0.5s ease;
+    }
+    body.dia .snoopy {
+      filter: none;
+    }
+    .changuito {
+      position: absolute;
+      bottom: 10px;
+      left: -120px;
+      width: 90px;
+      z-index: 3;
+      animation: caminar 20s linear infinite;
+      cursor: pointer;
+      filter: drop-shadow(0 0 4px rgba(255, 105, 180, 0.7));
+      transition: filter 0.5s ease;
+    }
+    body.dia .changuito {
+      filter: none;
+    }
+    @keyframes caminar {
+      0% { left: -150px; transform: scaleX(1); }
+      50% { transform: scaleX(1); }
+      100% { left: calc(100vw); transform: scaleX(-1); }
+    }
+    @keyframes flotar {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .boton-sorpresa {
+      margin-top: 30px;
+      background-color: #ffa07a;
+    }
+    .sorpresa {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #fdd;
+    }
+    .contador {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      color: #ffccdd;
+      transition: color 1s ease;
+    }
+    body.dia .contador {
+      color: #b3535f;
+    }
+
+    /* Burbuja flotante con pensamiento movida a esquina inferior derecha */
+    .burbuja-pensamiento {
+      position: fixed;
+      bottom: 15%;
+      right: 5%;
+      max-width: 200px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 25px;
+      box-shadow: 0 0 12px rgba(255, 182, 193, 0.6);
+      font-style: italic;
+      font-size: 1rem;
+      color: #ffe0f0;
+      backdrop-filter: blur(6px);
+      z-index: 5;
+      animation: flotarBurbuja 6s ease-in-out infinite;
+      user-select: none;
+      transition: background 1s ease, color 1s ease;
+      cursor: pointer;
+      text-align: center;
+      top: auto;
+    }
+    body.dia .burbuja-pensamiento {
+      background: rgba(255, 255, 255, 0.6);
+      color: #a44c4c;
+      box-shadow: 0 0 12px rgba(164, 76, 76, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    @keyframes flotarBurbuja {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* --- Nuevo: Botón Tócame para móvil --- */
+    #boton-tocame {
+      display: none; /* oculto por defecto */
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ff4b69;
+      border: none;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff4b69;
+      transition: transform 0.3s ease;
+      z-index: 10;
+      outline: none;
+    }
+    #boton-tocame:hover {
+      transform: scale(1.15);
+    }
+    #boton-tocame.late {
+      animation: latido 1s ease infinite;
+      box-shadow: 0 0 30px #ff4b69;
+    }
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Corazon dentro del botón */
+    #boton-tocame svg {
+      fill: white;
+      width: 38px;
+      height: 38px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Corazonitos animados */
+    .corazonito {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: #ff4b69;
+      clip-path: polygon(
+        50% 0%, 61% 14%, 75% 15%, 85% 25%, 90% 40%, 90% 55%, 80% 65%, 70% 70%, 50% 100%, 30% 70%, 20% 65%, 10% 55%, 10% 40%, 15% 25%, 25% 15%, 39% 14%
+      );
+      opacity: 1;
+      animation: volar 1.5s forwards;
+      pointer-events: none;
+      z-index: 15;
+    }
+    @keyframes volar {
+      to {
+        transform: translateY(-150px) translateX(40px) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Mostrar el botón en dispositivos móviles */
+    @media (max-width: 768px) {
+      #boton-tocame {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fondo"></div>
+
+  <div class="contenido">
+    <h1>Para ti, mi amor 💖</h1>
+    <p id="typewriter"></p>
+
+    <div class="contador" id="contador">
+      💞 Tiempo contigo: cargando... 💞
+    </div>
+
+    <button onclick="mostrarMensaje()">Abrir, mi corazón 💌</button>
+    <div class="mensaje-oculto" id="mensaje">
+      ✨ Aunque olvidé la fecha, jamás olvidaría lo que significas para mí.<br><br>
+      Gracias por tu paciencia, tus sonrisas y tu amor.  
+      Quiero que sigas siendo mi compañía en cada momento y cada dia de los proximos dias.  
+      Te amo más allá de cualquier cosa que pueda existir en este mundo
+    </div>
+
+    <button class="boton-sorpresa" onclick="mostrarSorpresa()">¿Me amas todavía? 💘</button>
+    <div class="sorpresa" id="sorpresa">
+      ¡Solo lo hiciste por curiosisdad! Entonces… lo asumire de que aun me quieres mona de mi corazÖn 😘
+    </div>
+
+    <img src="https://i.gifer.com/FgB8.gif" alt="Snoopy flotando" class="snoopy" onclick="alert('¡sabes que dijo justin bieber, que nos da su aprobación!  🥰')" />
+  </div>
+
+  <img src="https://i.gifer.com/4OKi.gif" alt="changuito caminando" class="changuito" onclick="alert('sabes q aun me debes muchas cosas asi que no te vas a desaser de mi, te quiero tanto 💕')" />
+
+  <div class="burbuja-pensamiento" id="burbuja"></div>
+
+  <!-- Botón Tócame -->
+  <button id="boton-tocame" aria-label="Tócame el corazón">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42
+       3 7.5 3c1.74 0 3.41 0.81 4.5
+       2.09C13.09 3.81 14.76 3 16.5
+       3 19.58 3 22 5.42 22 8.5c0
+       3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  </button>
+
+  <audio autoplay loop>
+    <source src="Justin Bieber - Anyone (Sub inglés y español) (Lyrics) __ Jailey.mp4" type="audio/mpeg">
+    Tu navegador no soporta música.
+  </audio>
+
+  <script>
+    function mostrarMensaje() {
+      document.getElementById("mensaje").style.display = "block";
+    }
+
+    function mostrarSorpresa() {
+      document.getElementById("sorpresa").style.display = "block";
+    }
+
+    // Contador desde 29 de julio de 2024 a las 17:00
+    const inicio = new Date("2024-07-29T17:00:00");
+
+    function actualizarContador() {
+      const ahora = new Date();
+      let dif = ahora - inicio;
+
+      const años = Math.floor(dif / (1000 * 60 * 60 * 24 * 365));
+      dif -= años * 365 * 24 * 60 * 60 * 1000;
+
+      const dias = Math.floor(dif / (1000 * 60 * 60 * 24));
+      dif -= dias * 24 * 60 * 60 * 1000;
+
+      const horas = Math.floor(dif / (1000 * 60 * 60));
+      dif -= horas * 60 * 60 * 1000;
+
+      const minutos = Math.floor(dif / (1000 * 60));
+      dif -= minutos * 60 * 1000;
+
+      const segundos = Math.floor(dif / 1000);
+
+      document.getElementById("contador").innerText =
+        `💞 Tiempo contigo: ${años} año(s), ${dias} día(s), ${horas} hora(s), ${minutos} minuto(s), ${segundos} segundo(s) 💞`;
+    }
+
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+
+    // Efecto máquina de escribir
+    const mensaje = "Puede que haya olvidado la fecha… pero jamás olvidaré lo que siento por ti. Eres y serás mi alegría más grande, TE AMO COMO NO TIENES IDEA.";
+    const typewriter = document.getElementById("typewriter");
+    let i = 0;
+    function escribirMaquina() {
+      if (i < mensaje.length) {
+        typewriter.innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribirMaquina, 50);
+      }
+    }
+    window.addEventListener("load", escribirMaquina);
+
+    // Burbuja flotante pensamientos
+    const pensamientos = [
+      "SIEMPRE TE PIENSO ...",
+      "ME GUASTA SENTIR TU COMPAÑIA.",
+      "SIEMPRE TE QUIERO AUNQ ESTES PELEADA CONMIGO.",
+      "CADA MOMENTO CONTIGO LO DISFRUTO.",
+      "MI CABEZA Y MI CORAZON SIEMPRE TE QUIEREN CERCA.",
+      "YO SIEMPRE VOY A ESTAR PARA TI.",
+      "QUIERES UN HELADO?.",
+      " VERGAZOS????.",
+      "QUE CHANGUITO ERES??.",
+      "ME GUSTA TU SONRISA Y CADA PARTE DE TI."
+    ];
+
+    let indicePensamiento = 0;
+    const burbuja = document.getElementById("burbuja");
+
+    function mostrarPensamientoConImagen() {
+      const imagenSrc = "https://i.imgur.com/4U1Ry6C.jpg"; // Pon aquí la URL de su foto o la que prefieras
+      burbuja.style.backgroundImage = `url('${imagenSrc}')`;
+      burbuja.style.backgroundSize = "cover";
+      burbuja.style.backgroundPosition = "center";
+      burbuja.style.backgroundRepeat = "no-repeat";
+      burbuja.style.padding = "80px 16px 16px 16px"; // espacio para la imagen arriba
+      burbuja.style.color = "#fff";
+      burbuja.style.textShadow = "0 0 6px rgba(0,0,0,0.7)";
+      burbuja.style.fontWeight = "bold";
+      burbuja.innerText = pensamientos[indicePensamiento];
+      indicePensamiento = (indicePensamiento + 1) % pensamientos.length;
+    }
+
+    // Mostrar primero
+    window.addEventListener("load", mostrarPensamientoConImagen);
+    // Cambiar cada vez que se clickea en la burbuja
+    burbuja.addEventListener("click", mostrarPensamientoConImagen);
+
+    // Cambio tema día/noche
+    function cambiarTema() {
+      const hora = new Date().getHours();
+      if (hora >= 6 && hora < 18) {
+        document.body.classList.add('dia');
+        document.body.classList.remove('noche');
+      } else {
+        document.body.classList.add('noche');
+        document.body.classList.remove('dia');
+      }
+    }
+    window.addEventListener("load", cambiarTema);
+
+    // Botón Tócame funcionalidad
+    const botonTocame = document.getElementById("boton-tocame");
+
+    botonTocame.addEventListener("click", () => {
+      // Añadir clase que anima latido
+      botonTocame.classList.add("late");
+
+      // Crear corazones voladores
+      for (let i = 0; i < 12; i++) {
+        crearCorazonito();
+      }
+
+      // Quitar clase latido después de 2s para permitir repetición
+      setTimeout(() => {
+        botonTocame.classList.remove("late");
+      }, 2000);
+    });
+
+    function crearCorazonito() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazonito");
+      // Posición inicial en centro botón
+      const rect = botonTocame.getBoundingClientRect();
+      corazon.style.left = rect.left + rect.width / 2 - 10 + "px";
+      corazon.style.top = rect.top + rect.height / 2 - 10 + "px";
+      // Añadir al body
+      document.body.appendChild(corazon);
+
+      // Animar y eliminar después de 1.5s
+      setTimeout(() => {
+        corazon.style.transform = `translate(${(Math.random() - 0.5) * 100}px, -150px) scale(0)`;
+        corazon.style.opacity = 0;
+      }, 50);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 1600);
+    }
+  </script>
+
+</body>
+</html>
